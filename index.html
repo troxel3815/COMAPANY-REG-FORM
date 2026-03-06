@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Registration / Service Request Form</title>
+    <!-- NO CSS, NO JAVASCRIPT – pure HTML only -->
+</head>
+<body>
+    <!-- 
+        Assignment: Company Registration / Service Request Form
+        Requirements: 
+        - Personal, Company, Service sections
+        - Input types: text, email, tel, url, number (via tel/pattern), date, etc.
+        - validation: required, min/max, minlength/maxlength, pattern
+        - fieldset/legend, labels, select, radio, checkbox, textarea
+        - submit & reset buttons
+    -->
+
+    <h1>📋 Company Registration & Service Request</h1>
+    <p>Fields marked with * are required.</p>
+
+    <!-- ===== FORM STARTS ===== -->
+    <form action="#" method="post">
+        <!-- ===== SECTION 1: PERSONAL INFORMATION ===== -->
+        <fieldset>
+            <legend>👤 Personal Information</legend>
+
+            <!-- Full Name -->
+            <p>
+                <label for="fullname">Full name *:</label>
+                <input type="text" id="fullname" name="fullname" 
+                       placeholder="e.g. John Smith" 
+                       minlength="2" maxlength="80" 
+                       required>
+                <br><small>(min 2 characters, max 80)</small>
+            </p>
+
+            <!-- Email Address -->
+            <p>
+                <label for="email">Email address *:</label>
+                <input type="email" id="email" name="email" 
+                       placeholder="you@example.com" 
+                       required>
+                <br><small>(must be a valid email format)</small>
+            </p>
+
+            <!-- Phone Number (using tel with pattern for US/global flexibility) -->
+            <p>
+                <label for="phone">Phone number *:</label>
+                <input type="tel" id="phone" name="phone" 
+                       placeholder="+254712345678" 
+                       pattern="[\+]?[0-9\s\-\(\)]{7,20}" 
+                       title="Phone number can include digits, spaces, hyphens, parentheses, and an optional + prefix (7-20 characters)."
+                       required>
+                <br><small>(format: digits, spaces, +, -, parentheses – 7‑20 characters)</small>
+            </p>
+        </fieldset>
+        <!-- end personal -->
+
+        <!-- ===== SECTION 2: COMPANY INFORMATION ===== -->
+        <fieldset>
+            <legend>🏢 Company Information</legend>
+
+            <!-- Company Name -->
+            <p>
+                <label for="company">Company name *:</label>
+                <input type="text" id="company" name="company" 
+                       placeholder="e.g. TechCorp Ltd." 
+                       minlength="2" maxlength="100" 
+                       required>
+                <br><small>(2‑100 characters)</small>
+            </p>
+
+            <!-- Company Website (url type) -->
+            <p>
+                <label for="website">Company website *:</label>
+                <input type="url" id="website" name="website" 
+                       placeholder="https://example.com" 
+                       required>
+                <br><small>(must be a valid URL, including http:// or https://)</small>
+            </p>
+
+            <!-- Company Size (select dropdown) -->
+            <p>
+                <label for="size">Company size *:</label>
+                <select id="size" name="size" required>
+                    <option value="">– select company size –</option>
+                    <option value="1-10">1‑10 employees</option>
+                    <option value="11-50">11‑50 employees</option>
+                    <option value="51-200">51‑200 employees</option>
+                    <option value="201-1000">201‑1,000 employees</option>
+                    <option value="1001+">1,001+ employees</option>
+                </select>
+            </p>
+
+            <!-- Industry (text input, optional, but we keep pattern for demo) -->
+            <p>
+                <label for="industry">Industry / Sector:</label>
+                <input type="text" id="industry" name="industry" 
+                       placeholder="e.g. Healthcare, IT, Finance" 
+                       minlength="2" maxlength="70"
+                       pattern="[A-Za-z\s\-&]{2,70}" 
+                       title="Only letters, spaces, hyphens, and & allowed.">
+                <br><small>(optional, letters / spaces / hyphens only)</small>
+            </p>
+        </fieldset>
+        <!-- end company -->
+
+        <!-- ===== SECTION 3: SERVICE REQUEST DETAILS ===== -->
+        <fieldset>
+            <legend>🛠️ Service Request Details</legend>
+
+            <!-- Service Type (Radio buttons) -->
+            <p>Service type *:</p>
+            <p>
+                <input type="radio" id="service_consult" name="service_type" value="consulting" required>
+                <label for="service_consult">Consulting</label>
+                <br>
+                <input type="radio" id="service_support" name="service_type" value="support">
+                <label for="service_support">Technical Support</label>
+                <br>
+                <input type="radio" id="service_training" name="service_type" value="training">
+                <label for="service_training">Training</label>
+                <br>
+                <input type="radio" id="service_other" name="service_type" value="other">
+                <label for="service_other">Other (please specify in message)</label>
+            </p>
+
+            <!-- Preferred Contact Method (Checkboxes, multiple allowed) -->
+            <p>Preferred contact method(s):</p>
+            <p>
+                <input type="checkbox" id="contact_email" name="contact_method" value="email">
+                <label for="contact_email">Email</label>
+                <br>
+                <input type="checkbox" id="contact_phone" name="contact_method" value="phone">
+                <label for="contact_phone">Phone</label>
+                <br>
+                <input type="checkbox" id="contact_whatsapp" name="contact_method" value="whatsapp">
+                <label for="contact_whatsapp">WhatsApp</label>
+            </p>
+
+            <!-- Appointment Date (date picker) -->
+            <p>
+                <label for="app_date">Preferred appointment date *:</label>
+                <input type="date" id="app_date" name="appointment_date" 
+                       min="2026-03-07" max="2027-12-31" 
+                       required>
+                <br><small>(select a date between tomorrow and end of 2027)</small>
+            </p>
+
+            <!-- Appointment Time (time picker) -->
+            <p>
+                <label for="app_time">Preferred appointment time:</label>
+                <input type="time" id="app_time" name="appointment_time">
+                <br><small>(optional – 24h format)</small>
+            </p>
+
+            <!-- Budget Range (using number with min/max) -->
+            <p>
+                <label for="budget">Budget range (KSH) *:</label>
+                <input type="number" id="budget" name="budget" 
+                       min="500" max="100000" step="100" 
+                       placeholder="e.g. 5000" 
+                       required>
+                <br><small>(minimum 500, maximum 100,000 – step 100)</small>
+            </p>
+
+            <!-- Textarea for additional information -->
+            <p>
+                <label for="message">Additional information / special requests:</label>
+                <br>
+                <textarea id="message" name="message" rows="5" cols="45" 
+                          minlength="5" maxlength="500" 
+                          placeholder="Tell us more about your request... (max 500 characters)"></textarea>
+                <br><small>(min 5 characters, max 500 – optional)</small>
+            </p>
+        </fieldset>
+        <!-- end service request -->
+
+        <!-- ===== SECTION 4: AGREEMENT & TERMS ===== -->
+        <fieldset>
+            <legend>📄 Agreement</legend>
+
+            <!-- Required Terms and Conditions checkbox -->
+            <p>
+                <input type="checkbox" id="terms" name="terms_accepted" value="yes" required>
+                <label for="terms">I accept the <a href="#" style="text-decoration:none; color:black; border-bottom:1px dotted;">Terms and Conditions</a> *</label>
+                <br><small>(you must agree to submit the form)</small>
+            </p>
+
+            <!-- Hidden field to demonstrate additional input (not required) -->
+            <input type="hidden" name="form_id" value="company_service_v1">
+        </fieldset>
+
+        <!-- ===== BUTTONS (SUBMIT & RESET) ===== -->
+        <p>
+            <input type="submit" value="📨 Submit Request">
+            &nbsp;&nbsp;
+            <input type="reset" value="⟲ Clear Form">
+        </p>
+
+        
+    <!-- ===== FORM ENDS ===== -->
+
+        
+</body>
+</html>
